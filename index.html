@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08162b">
+<meta name="description" content="Abba Kollo — Data Analyst Journeying to AI.">
+<title>Abba Kollo | Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy: #08162b;
+    --navy2: #10294d;
+    --gold: #f5c542;
+    --blue: #398cff;
+    --white: #fff;
+    --muted: #9eacc0;
+    --light: #f4f7fc;
+    --dark: #17243a;
+    --shadow: 0 15px 40px rgba(0,0,0,.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,22,43,.97);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 14px 3%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.nav-links > li > a {
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.contact-nav {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 11px 15px;
+    border-radius: 8px;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 750px;
+    background:
+        radial-gradient(circle at 80% 35%, rgba(57,140,255,.20), transparent 28%),
+        linear-gradient(125deg,#08162b,#10294d);
+    padding: 130px 6% 80px;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,72px);
+    line-height: 1.12;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    color: #bdcadd;
+    max-width: 550px;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 23px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-outline {
+    color: white;
+    border: 1px solid rgba(255,255,255,.4);
+}
+
+/* HERO PICTURE */
+
+.hero-picture {
+    position: relative;
+    max-width: 390px;
+    width: 100%;
+    margin: auto;
+}
+
+.hero-picture::before {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    border: 2px solid var(--gold);
+    border-radius: 25px;
+    transform: rotate(4deg);
+}
+
+.hero-picture::after {
+    content: "";
+    position: absolute;
+    inset: 20px -25px -20px 25px;
+    background: rgba(57,140,255,.15);
+    border-radius: 25px;
+    z-index: 0;
+}
+
+.hero-picture img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 20px;
+    background: #183454;
+    box-shadow: 0 25px 60px rgba(0,0,0,.35);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 90px 6%;
+    scroll-margin-top: 85px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading small {
+    color: #bd8b00;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: clamp(28px,4vw,42px);
+    font-weight: 900;
+    margin-top: 8px;
+}
+
+.section-heading p {
+    max-width: 650px;
+    margin: 10px auto;
+    color: #728096;
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-picture img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    background: #dce5f1;
+}
+
+.about-text h3 {
+    font-size: 27px;
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: #68778b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.about-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.info-item {
+    padding: 13px;
+    border-radius: 9px;
+    background: white;
+    font-size: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    overflow-wrap: anywhere;
+}
+
+.info-item i {
+    color: #bd8b00;
+    margin-right: 7px;
+}
+
+/* SKILLS */
+
+.skills-section,
+.services-section {
+    background: #eaf0f8;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 28px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e5ebf4;
+    transition: .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+    border-color: var(--gold);
+}
+
+.skill-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #fff6d9;
+    color: #a87900;
+    font-size: 29px;
+    margin-bottom: 18px;
+    transition: .3s;
+}
+
+.skill-card:hover .skill-icon {
+    background: var(--navy);
+    color: var(--gold);
+    transform: scale(1.07);
+}
+
+.skill-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: #718096;
+    font-size: 13px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 23px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,.05);
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.project-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background: #dce5f1;
+    transition: .5s;
+}
+
+.project-card:hover img {
+    transform: scale(1.04);
+}
+
+.project-content {
+    padding: 22px;
+}
+
+.project-content h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.project-content p {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.project-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--navy);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.project-btn i {
+    color: var(--gold);
+}
+
+.project-btn:hover {
+    background: #14345e;
+    transform: translateY(-3px);
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px 22px;
+    text-align: center;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 17px;
+    display: grid;
+    place-items: center;
+    background: #fff6d9;
+    color: #a87900;
+    border-radius: 17px;
+    font-size: 30px;
+    transition: .3s;
+}
+
+.service-card:hover .service-icon {
+    background: var(--navy);
+    color: var(--gold);
+}
+
+.service-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.service-card p {
+    color: #718096;
+    font-size: 13px;
+}
+
+/* CERTIFICATES */
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.certificate-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+    transition: .3s;
+}
+
+.certificate-card:hover {
+    transform: translateY(-6px);
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #e9eef5;
+}
+
+.certificate-card h3 {
+    text-align: center;
+    color: var(--navy);
+    padding: 14px 8px;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(57,140,255,.14), transparent 30%),
+        linear-gradient(135deg, #08162b, #10294d);
+    color: white;
+}
+
+.contact-section .section-heading h2 {
+    color: white;
+}
+
+.contact-section .section-heading p {
+    color: #b9c6d7;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.contact-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 13px;
+    overflow-wrap: anywhere;
+    transition: .3s;
+}
+
+/* ENTIRE WHATSAPP AND PHONE CARDS ARE CLICKABLE */
+
+.contact-card-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 145px;
+    width: 100%;
+    cursor: pointer;
+    color: white;
+}
+
+.contact-card:hover,
+.contact-card-link:hover {
+    background: rgba(255,255,255,.14);
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.contact-card-link:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.contact-card i {
+    color: var(--gold);
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.contact-card h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.contact-card a,
+.contact-card p {
+    color: #c1cede;
+    font-size: 12px;
+}
+
+.contact-card-link span {
+    color: #c1cede;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.contact-card-link:hover span {
+    color: var(--gold);
+}
+
+.contact-card-link .click-hint {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 8px;
+    opacity: .8;
+}
+
+/* MESSAGE FORM */
+
+.message-section {
+    background: #eaf0f8;
+}
+
+.message-wrapper {
+    max-width: 680px;
+    margin: auto;
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 15px 40px rgba(8,22,43,.09);
+    border: 1px solid #e4eaf3;
+    position: relative;
+    overflow: hidden;
+}
+
+.message-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--navy), var(--gold), var(--blue));
+}
+
+.message-intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.message-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    background: #fff6d9;
+    color: #a87900;
+    border-radius: 16px;
+    font-size: 24px;
+}
+
+.message-intro h3 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.message-intro p {
+    color: #728096;
+    font-size: 12px;
+}
+
+.message-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-group label span {
+    color: #d33;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #dce4ef;
+    background: #f8faff;
+    border-radius: 8px;
+    outline: none;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    color: var(--dark);
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(57,140,255,.10);
+}
+
+.form-group textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.message-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: var(--navy);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.message-submit:hover {
+    background: #14345e;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(8,22,43,.18);
+}
+
+.message-submit i {
+    color: var(--gold);
+    margin-left: 8px;
+}
+
+.message-note {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #8190a5;
+    font-size: 10px;
+}
+
+.message-note i {
+    color: #bd8b00;
+    margin-right: 5px;
+}
+
+.hidden-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050e1d;
+    text-align: center;
+    padding: 28px 15px;
+    color: #a9b7ca;
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+/* BACK TO TOP */
+
+.back-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    display: none;
+    z-index: 900;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+}
+
+.back-top.show {
+    display: block;
+}
+
+/* IMAGE VIEWER */
+
+.image-viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.93);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.image-viewer.active {
+    display: flex;
+}
+
+.image-viewer img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.viewer-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .navbar {
+        padding: 14px 3%;
+    }
+
+    .nav-links {
+        gap: 11px;
+    }
+
+    .nav-links > li > a {
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+}
+
+@media(max-width:850px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 20px 6%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+        border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links > li > a {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .contact-nav {
+        display: inline-block !important;
+        width: fit-content !important;
+        margin-top: 5px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-picture {
+        max-width: 310px;
+    }
+
+    .hero-picture img {
+        height: 370px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-picture {
+        max-width: 500px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .certificate-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:520px) {
+    section {
+        padding: 65px 5%;
+    }
+
+    .hero {
+        padding: 115px 5% 65px;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-picture {
+        max-width: 260px;
+    }
+
+    .hero-picture img {
+        height: 320px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .services-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-picture img {
+        height: 330px;
+    }
+
+    .about-info {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+    }
+
+    .certificate-card img {
+        height: 135px;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .btn {
+        padding: 12px 16px;
+    }
+
+    .message-wrapper {
+        padding: 22px 15px;
+    }
+
+    .message-form {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .form-group.full-width,
+    .message-submit,
+    .message-note {
+        grid-column: 1;
+    }
+
+    .contact-card-link {
+        min-height: 135px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav class="navbar">
+
+    <a href="#home" class="logo">
+        <div class="logo-icon">ABK</div>
+        AI Tech
+    </a>
+
+    <button class="menu-btn" id="menuBtn"
+            aria-label="Open menu"
+            aria-expanded="false">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">My Skills</a></li>
+        <li><a href="#projects">My Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact" class="contact-nav">Contact Me</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="hero-container">
+
+    <div>
+        <div class="eyebrow">WELCOME TO MY DIGITAL WORLD</div>
+
+        <h1>I'm <span>Abba Kollo</span></h1>
+
+        <h2 style="font-size:clamp(20px,3vw,29px);margin-bottom:18px;">
+            Data Analyst Journeying to AI
+        </h2>
+
+        <p class="hero-description">
+            I am passionate about data analytics, artificial intelligence,
+            programming and digital innovation. I enjoy learning how
+            technology can turn information into meaningful solutions.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#about" class="btn btn-gold">
+                Explore My Profile <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <a href="#message" class="btn btn-outline">
+                Send Me a Message <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-picture">
+        <img src="assets/abba-portrait.png"
+             alt="Abba Kollo portrait"
+             onerror="this.onerror=null;this.src='assets/abba-full-photo.jpg';">
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <div class="section-heading">
+        <small>GET TO KNOW ME</small>
+        <h2>About Me</h2>
+        <p>A little introduction to who I am and what I am working towards.</p>
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-picture">
+            <img src="assets/abba-full-photo.jpg"
+                 alt="Abba Kollo personal photograph"
+                 onerror="this.onerror=null;this.src='assets/abba-portrait.jpg';">
+        </div>
+
+        <div class="about-text">
+            <h3>Hello, I'm Abba Kollo</h3>
+
+            <p>
+                I am an aspiring Data Analyst with a growing interest in
+                Artificial Intelligence. I am passionate about technology,
+                discovering insights from data and developing practical
+                digital solutions.
+            </p>
+
+            <p>
+                I am also the CEO of ABK CBT Center, an initiative focused
+                on computer-based testing and digital educational solutions.
+            </p>
+
+            <p>
+                My journey is built around continuous learning, practical
+                experience, creativity and a commitment to using technology
+                to solve real-world problems.
+            </p>
+
+            <div class="about-info">
+
+                <div class="info-item">
+                    <i class="fas fa-user"></i> Abba Kollo
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-briefcase"></i> CEO, ABK CBT Center
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i> abbakollo1233@gmail.com
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i> Maiduguri, Borno State
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills-section" id="skills">
+<div class="container">
+
+    <div class="section-heading">
+        <small>MY PROFESSIONAL INTERESTS</small>
+        <h2>Skills & Interests</h2>
+        <p>Technology areas I am exploring and developing.</p>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Data Analysis</h3>
+            <p>Exploring data, finding patterns and communicating useful insights.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-file-excel"></i></div>
+            <h3>Microsoft Excel</h3>
+            <p>Spreadsheets, formulas, data cleaning, pivot tables and reporting.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-database"></i></div>
+            <h3>SQL & Databases</h3>
+            <p>Database management, querying, organising and retrieving information.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fab fa-python"></i></div>
+            <h3>Python Programming</h3>
+            <p>Programming for data analysis, automation and application development.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-brain"></i></div>
+            <h3>Artificial Intelligence</h3>
+            <p>Exploring machine learning and intelligent applications.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-chart-pie"></i></div>
+            <h3>Data Visualization</h3>
+            <p>Presenting information through meaningful charts and dashboards.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-calculator"></i></div>
+            <h3>Statistics & Mathematics</h3>
+            <p>Using mathematical and statistical methods to understand data.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-code"></i></div>
+            <h3>Web Development</h3>
+            <p>Building websites and practical digital applications.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-robot"></i></div>
+            <h3>Machine Learning</h3>
+            <p>Exploring predictive models, patterns and intelligent systems.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <div class="section-heading">
+        <small>MY WORK</small>
+        <h2>Featured Projects</h2>
+        <p>Explore some of my projects and practical work.</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <article class="project-card">
+
+            <img src="assets/project-1.jpg"
+                 alt="Data analysis project"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85';">
+
+            <div class="project-content">
+                <h3>Data Analysis</h3>
+                <p>
+                    Explore my data analysis work, including data cleaning,
+                    statistical analysis, visualisation and insights.
+                </p>
+                <a href="excel.png" class="project-btn">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </article>
+
+        <article class="project-card">
+
+            <img src="assets/project-2.jpg"
+                 alt="Web development project"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=85';">
+
+            <div class="project-content">
+                <h3>Web Development</h3>
+                <p>
+                    Explore websites, web applications and digital
+                    solutions developed through my programming journey.
+                </p>
+                <a href="https://abbakollocbtcentre.unaux.com" class="project-btn">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </article>
+
+        <article class="project-card">
+
+            <img src="assets/project-3.jpg"
+                 alt="Artificial intelligence project"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85';">
+
+            <div class="project-content">
+                <h3>Artificial Intelligence</h3>
+                <p>
+                    Discover my artificial intelligence and machine
+                    learning experiments, ideas and applications.
+                </p>
+                <a href="https://jak-data-analytics.onrender.com" class="project-btn">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </article>
+
+    </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services-section" id="services">
+<div class="container">
+
+    <div class="section-heading">
+        <small>WHAT I FOCUS ON</small>
+        <h2>Professional Interests</h2>
+        <p>Areas where I am building knowledge and practical experience.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-chart-simple"></i></div>
+            <h3>Data Analytics</h3>
+            <p>Data exploration, reporting and insight development.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Digital Education</h3>
+            <p>Computer-based testing and technology-supported learning through ABK CBT Center.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+            <h3>Technology Solutions</h3>
+            <p>Exploring useful digital tools, automation and technology ideas.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+<div class="container">
+
+    <div class="section-heading">
+        <small>MY ACHIEVEMENTS</small>
+        <h2>Certificates</h2>
+        <p>My certificates and professional achievements.</p>
+    </div>
+
+    <div class="certificate-grid">
+
+        <div class="certificate-card">
+            <img src="assets/certificate-4.png"
+                 alt="Artificial Intelligence Certificate"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/f0f3f8/10294d?text=Certificate+1';">
+            <h3>Artificial Intelligence</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="assets/certificate-2.png"
+                 alt="Deep Learning Certificate"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/f0f3f8/10294d?text=Certificate+2';">
+            <h3>Deep Learning</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="assets/certificate-1.png"
+                 alt="Machine Learning Certificate"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/f0f3f8/10294d?text=Certificate+3';">
+            <h3>Machine Learning</h3>
+        </div>
+
+        <div class="certificate-card">
+            <img src="assets/certificate-3.png"
+                 alt="Data Analysis Certificate"
+                 loading="lazy"
+                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/f0f3f8/10294d?text=Certificate+4';">
+            <h3>Data Analysis</h3>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+<div class="container">
+
+    <div class="section-heading">
+        <small>LET'S CONNECT</small>
+        <h2>Contact Me</h2>
+        <p>Let's connect, discuss ideas and explore opportunities.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <!-- EMAIL CARD -->
+
+        <div class="contact-card">
+            <i class="fas fa-envelope"></i>
+            <h3>Email</h3>
+            <a href="mailto:abbakollo1233@gmail.com">
+                abbakollo1233@gmail.com
+            </a>
+        </div>
+
+        <!-- ENTIRE WHATSAPP CARD IS CLICKABLE -->
+
+        <a class="contact-card contact-card-link"
+           href="https://wa.me/2348087572871?text=Hello%2C%20I%20would%20like%20to%20contact%20you."
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Open WhatsApp chat with Abba Kollo">
+
+            <i class="fab fa-whatsapp"></i>
+
+            <h3>WhatsApp</h3>
+
+            <span>08087572871</span>
+
+            <span class="click-hint">
+                <i class="fas fa-external-link-alt"></i>
+                Click anywhere to chat
+            </span>
+
+        </a>
+
+        <!-- ENTIRE PHONE CARD IS CLICKABLE -->
+
+        <a class="contact-card contact-card-link"
+           href="tel:+23481422747762"
+           aria-label="Call Abba Kollo">
+
+            <i class="fas fa-phone"></i>
+
+            <h3>Mobile Phone</h3>
+
+            <span>08142247762</span>
+
+            <span class="click-hint">
+                <i class="fas fa-phone-alt"></i>
+                Click anywhere to call
+            </span>
+
+        </a>
+
+        <!-- ADDRESS -->
+
+        <div class="contact-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Address</h3>
+            <p>Abuja Sheraton, Maiduguri, Borno State</p>
+        </div>
+
+        <!-- ORGANISATION -->
+
+        <div class="contact-card">
+            <i class="fas fa-building"></i>
+            <h3>Organisation</h3>
+            <p>ABK CBT Center</p>
+        </div>
+
+        <!-- PROFESSIONAL FOCUS -->
+
+        <div class="contact-card">
+            <i class="fas fa-user-tie"></i>
+            <h3>Professional Focus</h3>
+            <p>Data Analytics & Artificial Intelligence</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- SEND ME A MESSAGE -->
+
+<section class="message-section" id="message">
+<div class="container">
+
+    <div class="section-heading">
+        <small>GET IN TOUCH</small>
+        <h2>Send Me a Message</h2>
+        <p>Have a question, suggestion, business idea or opportunity? Send me a message directly.</p>
+    </div>
+
+    <div class="message-wrapper">
+
+        <div class="message-intro">
+            <div class="message-icon">
+                <i class="fas fa-paper-plane"></i>
+            </div>
+
+            <h3>Let's Start a Conversation</h3>
+
+            <p>
+                Complete the form below. I will receive your message
+                through my email address.
+            </p>
+        </div>
+
+        <form
+            class="message-form"
+            action="https://formsubmit.co/abbakollo1233@gmail.com"
+            method="POST"
+        >
+
+            <input type="hidden" name="_subject"
+                   value="New Message From ABK AI Tech Portfolio">
+
+            <input type="hidden" name="_template" value="table">
+
+            <input type="hidden" name="_captcha" value="true">
+
+            <div class="hidden-field" aria-hidden="true">
+                <label for="website">Leave this field empty</label>
+                <input type="text" id="website" name="_honey"
+                       tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="visitorName">
+                    Your Full Name <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="visitorName"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="visitorPhone">
+                    Phone Number <span>*</span>
+                </label>
+
+                <input
+                    type="tel"
+                    id="visitorPhone"
+                    name="phone"
+                    placeholder="e.g. 08012345678"
+                    autocomplete="tel"
+                    required
+                    maxlength="25"
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label for="visitorEmail">
+                    Gmail / Email Address <span>*</span>
+                </label>
+
+                <input
+                    type="email"
+                    id="visitorEmail"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                    maxlength="150"
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label for="visitorMessage">
+                    Your Message <span>*</span>
+                </label>
+
+                <textarea
+                    id="visitorMessage"
+                    name="message"
+                    placeholder="Write your message here..."
+                    required
+                    minlength="5"
+                    maxlength="5000"
+                ></textarea>
+            </div>
+
+            <button type="submit" class="message-submit">
+                Send Message
+                <i class="fas fa-paper-plane"></i>
+            </button>
+
+            <div class="message-note">
+                <i class="fas fa-lock"></i>
+                Your contact details will be sent with your message.
+            </div>
+
+        </form>
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>&copy; <span id="year"></span>
+        <strong>Abba Kollo</strong>. All Rights Reserved.
+    </p>
+    <p>ABK Personal Portfolio</p>
+</footer>
+
+<!-- BACK TO TOP -->
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- IMAGE VIEWER -->
+
+<div class="image-viewer" id="imageViewer">
+    <button class="viewer-close" id="viewerClose" aria-label="Close image">
+        &times;
+    </button>
+    <img id="viewerImage" src="" alt="Enlarged portfolio image">
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const backTop = document.getElementById("backTop");
+
+    // MOBILE NAVIGATION
+
+    menuBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+
+        const opened = navLinks.classList.toggle("active");
+
+        menuBtn.innerHTML = opened
+            ? '<i class="fas fa-times"></i>'
+            : '<i class="fas fa-bars"></i>';
+
+        menuBtn.setAttribute("aria-expanded", opened);
+    });
+
+    // CLOSE MENU WHEN CLICKING OUTSIDE
+
+    document.addEventListener("click", function(e) {
+        if (!navLinks.contains(e.target) && !menuBtn.contains(e.target)) {
+            navLinks.classList.remove("active");
+
+            menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            menuBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    // CLOSE MENU AFTER CLICKING A LINK
+
+    document.querySelectorAll(".nav-links a").forEach(function(link) {
+        link.addEventListener("click", function() {
+            navLinks.classList.remove("active");
+
+            menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            menuBtn.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    // BACK TO TOP
+
+    window.addEventListener("scroll", function() {
+        backTop.classList.toggle("show", window.scrollY > 350);
+    });
+
+    backTop.addEventListener("click", function() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    // AUTOMATIC YEAR
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    // IMAGE VIEWER
+
+    const viewer = document.getElementById("imageViewer");
+    const viewerImage = document.getElementById("viewerImage");
+    const viewerClose = document.getElementById("viewerClose");
+
+    document.querySelectorAll(
+        ".project-card img, .certificate-card img, .about-picture img, .hero-picture img"
+    ).forEach(function(img) {
+
+        img.style.cursor = "zoom-in";
+
+        img.addEventListener("click", function() {
+            viewerImage.src = img.src;
+            viewer.classList.add("active");
+        });
+    });
+
+    function closeViewer() {
+        viewer.classList.remove("active");
+        viewerImage.src = "";
+    }
+
+    viewerClose.addEventListener("click", closeViewer);
+
+    viewer.addEventListener("click", function(e) {
+        if (e.target === viewer) {
+            closeViewer();
+        }
+    });
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            closeViewer();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
